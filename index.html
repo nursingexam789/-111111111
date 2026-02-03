@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อสอบการพยาบาลผู้ใหญ่และผู้สูงอายุ ชุดที่ 9 (40 ข้อ)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #fff7ed; /* Orange background tint */
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .slide-container {
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        @media (min-width: 500px) {
+            .slide-container {
+                height: 95vh;
+                border-radius: 24px;
+                border: 1px solid #fed7aa; /* Orange border */
+            }
+        }
+        .choice-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .choice-btn:active {
+            transform: scale(0.98);
+        }
+        .correct {
+            background-color: #f0fdf4 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+        }
+        .wrong {
+            background-color: #fef2f2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+        }
+        .correct-mark {
+            background-color: #16a34a !important;
+            border-color: #16a34a !important;
+            color: white !important;
+        }
+        .wrong-mark {
+            background-color: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: white !important;
+        }
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #fff7ed;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #fdba74;
+            border-radius: 3px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #f97316;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container">
+        <!-- Header -->
+        <div id="quiz-header" class="hidden bg-orange-600 px-6 py-4 shadow-md z-20 shrink-0 text-white">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <h1 class="text-xl font-bold text-white">การพยาบาลผู้ใหญ่ฯ</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="text-xs text-orange-100 opacity-90">ชุดที่ 9 (40 ข้อ)</span>
+                        <span class="bg-orange-500 text-[10px] px-2 py-0.5 rounded-full border border-orange-400 flex items-center gap-1 text-white">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span id="timer-display">00:00</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="bg-orange-700/50 px-3 py-1 rounded-full text-sm font-bold backdrop-blur-sm border border-orange-500/30 text-white">
+                    <span id="current-q">1</span> / <span id="total-q">40</span>
+                </div>
+            </div>
+            <div class="w-full bg-orange-800/30 h-1.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-orange-200 h-full transition-all duration-300" style="width: 1%"></div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 overflow-y-auto custom-scroll p-4 bg-slate-50" id="content-area">
+            
+            <!-- Start Screen -->
+            <div id="start-screen" class="relative h-full flex flex-col items-center justify-center text-center p-6 fade-in">
+                <div class="w-24 h-24 bg-orange-100 rounded-3xl flex items-center justify-center mb-6 shadow-sm border border-orange-200">
+                    <svg class="w-12 h-12 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                </div>
+                <h2 class="text-xs font-bold text-orange-600 uppercase tracking-[0.2em] mb-2">เตรียมสอบ</h2>
+                <h1 class="text-3xl font-extrabold text-slate-800 mb-4 tracking-tight">การพยาบาลผู้ใหญ่<br><span class="text-orange-600 text-2xl font-bold">และผู้สูงอายุ ชุด 9</span></h1>
+                <p class="text-slate-500 mb-10 leading-relaxed font-light">จำนวน 40 ข้อ<br>พร้อมเฉลยละเอียดและจับเวลา</p>
+                
+                <button onclick="startQuiz()" class="w-full max-w-[280px] py-4 bg-orange-600 text-white font-bold rounded-2xl hover:bg-orange-700 transition-all shadow-xl shadow-orange-100 flex items-center justify-center gap-3 group">
+                    เริ่มทำข้อสอบ
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </button>
+
+                <!-- Footer Text -->
+                 <div class="absolute bottom-6 left-0 w-full text-center">
+                    <span class="text-[11px] text-slate-400 font-light">แบบทดสอบเพื่อการศึกษาพยาบาล</span>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="hidden fade-in py-8">
+                <div class="text-center mb-8">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-orange-100 rounded-full mb-4">
+                        <svg class="w-10 h-10 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800">ทำข้อสอบเรียบร้อย!</h2>
+                    <p class="text-slate-500 font-light">สรุปผลคะแนนของคุณ</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-orange-600" id="result-score">0 / 40</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">คะแนนที่ได้</span>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 text-center shadow-sm">
+                        <span class="block text-3xl font-bold text-slate-600" id="result-time">00:00</span>
+                        <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">เวลาที่ใช้</span>
+                    </div>
+                </div>
+
+                <div class="bg-orange-50 border border-orange-100 rounded-2xl p-6 mb-8 text-center">
+                    <span class="block text-sm text-orange-800 font-medium mb-1">ร้อยละของคุณ</span>
+                    <span class="text-4xl font-black text-orange-700" id="result-percent">0%</span>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="viewReview()" class="w-full py-4 bg-white border border-orange-600 text-orange-600 font-bold rounded-xl hover:bg-orange-50 transition-colors shadow-sm">ตรวจสอบคำตอบ</button>
+                    <button onclick="resetQuiz()" class="w-full py-4 bg-orange-600 text-white font-bold rounded-xl hover:bg-orange-700 transition-all shadow-md shadow-orange-200 font-bold">กลับหน้าแรก</button>
+                </div>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="question-view" class="hidden">
+                <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 mb-4 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-orange-500"></div>
+                    <span class="text-orange-600 font-bold text-sm block mb-2 uppercase tracking-wide">คำถาม</span>
+                    <p id="question-text" class="text-lg text-slate-800 font-medium leading-relaxed"></p>
+                </div>
+
+                <div class="space-y-3 mb-6" id="choices-container"></div>
+
+                <div id="explanation-box" class="hidden fade-in bg-slate-100 border border-slate-200 rounded-xl p-5 mb-6 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3 border-b border-slate-200 pb-2">
+                        <div class="bg-slate-200 p-1.5 rounded-lg">
+                            <svg class="w-5 h-5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <span class="font-bold text-slate-700 text-base">เฉลยและเหตุผล</span>
+                    </div>
+                    <div id="explanation-content" class="text-slate-600 text-sm leading-relaxed space-y-2 font-light"></div>
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button id="prev-btn" onclick="prevQuestion()" class="px-4 py-3 rounded-lg border border-slate-300 bg-white text-slate-600 font-medium hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        ก่อนหน้า
+                    </button>
+                    <button id="next-btn" onclick="nextQuestion()" class="px-4 py-3 rounded-lg bg-orange-600 text-white font-medium hover:bg-orange-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-orange-200 font-bold">
+                        <span id="next-text">ถัดไป</span>
+                        <svg id="next-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+
+                 <div class="mb-8">
+                    <select id="jump-select" onchange="jumpToQuestion(this.value)" class="w-full p-2.5 border border-slate-300 rounded-lg text-sm text-slate-600 bg-white shadow-sm outline-none">
+                        <option value="">-- ไปยังข้อที่ --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                id: 1,
+                text: "ผู้ป่วยหญิงได้รับการวินิจฉัยเป็น Myoma uteri มีอาการระดูออกมากผิดปกติ (Hypermenorrhea) การพยาบาลข้อใดสำคัญที่สุด",
+                choices: [
+                    { id: 1, text: "แนะนำการทำความสะอาดอวัยวะสืบพันธุ์" },
+                    { id: 2, text: "แนะนำการพักผ่อนให้เพียงพอ" },
+                    { id: 3, text: "ดูแลเรื่องอาหารที่มีกากใยสูง" },
+                    { id: 4, text: "ประเมินภาวะซีดและให้ยาบำรุงเลือดตามแผนการรักษา" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>ประเมินภาวะซีดและให้ยาบำรุงเลือดตามแผนการรักษา<br><br>เหตุผล: Myoma uteri ทำให้เกิดภาวะระดูออกมากผิดปกติ (Hypermenorrhea)เกิดจากการที่ก้อนเนื้องอกกดทับการไหลเวียนของหลอดเลือดโดยเฉพาะหลอดเลือดดำ ทำให้มีการขยายตัวของเส้นเลือดดำภายใน Myometrium และ Endometriumเมื่อมีประจำเดือนจึงมีเลือดออกมาก และนานหลายวัน หากผู้ป่วยมีเลือดระดูออกมากและติดต่อกันเป็นเวลานานอาจทำให้มีภาวะโลหิตจาง อ่อนเพลียและซีดได้ จึงต้องประเมินภาวะซีดและให้ยาบำรุงเลือด"
+            },
+            {
+                id: 2,
+                text: "ผู้ป่วยหญิงมีไข้สูง ปวดท้องน้อย ตกขาวคล้ายหนองมีกลิ่นเหม็น ตรวจพบกดเจ็บที่ปีกมดลูก ภาวะแทรกซ้อนที่สำคัญที่สุดของภาวะอุ้งเชิงกรานอักเสบคือข้อใด",
+                choices: [
+                    { id: 1, text: "มะเร็งปากมดลูก" },
+                    { id: 2, text: "ช็อกจากการติดเชื้อ" },
+                    { id: 3, text: "ภาวะมีบุตรยาก" },
+                    { id: 4, text: "ถุงน้ำรังไข่" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ภาวะมีบุตรยาก<br><br>เหตุผล: อาการไข้สูง ปวดท้องน้อยทั้งสองข้าง ตกขาวลักษณะผิดปกติคล้ายหนองสีเหลือง มีกลิ่นเหม็นไหลออกจากช่องคลอด ปัสสาวะลำบาก แสบขัด และคันปากช่องคลอด ผลตรวจภายในกดเจ็บที่ปีกมดลูก และเจ็บเมื่อโยกมดลูก เป็นอาการสำคัญในการวินิจฉัยภาวะอุ้งเชิงกรานอักเสบ ซึ่งหมายถึงมีการอักเสบของอวัยวะในอุ้งเชิงกราน ได้แก่ รังไข่ ท่อนำไข่ เนื้อเยื่อโดยรอบทั้งหมดในอุ้งเชิงกราน ซึ่งภาวะแทรกซ้อนที่พบได้มากที่สุดคือภาวะมีบุตรยาก (ร้อยละ 13-76)ภาวะท้องนอกมดลูก (ร้อยละ 9-10)"
+            },
+            {
+                id: 3,
+                text: "ผู้ป่วยหญิงคันบริเวณอวัยวะเพศมาก ตกขาวขาวข้นเหมือนนมบูด ตรวจพบแคมแดงบวม แพทย์วินิจฉัยว่าติดเชื้อรา การพยาบาลข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "สวนล้างช่องคลอดด้วยน้ำยาฆ่าเชื้อ" },
+                    { id: 2, text: "ให้ยาปฏิชีวนะทางปากทันที" },
+                    { id: 3, text: "สอนวิธีการเหน็บยา ทายาตามแผนการรักษา" },
+                    { id: 4, text: "แนะนำให้งดเพศสัมพันธ์ถาวร" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>สอนวิธีการเหน็บยา ทายาตามแผนการรักษา<br><br>เหตุผล: ผู้ป่วยติดเชื้อราในอวัยวะสืบพันธ์ ตรวจร่างกายพบแผลถลอกที่หัวเหน่า สิ่งคัดหลั่งขาวข้น แคมเล็กและแคมใหญ่แดงเป็นปั้นขอบชัด คันมากและเกาตลอด อาการมักจะดีขึ้นเมื่อมีประจำเดือน การติด Candida Albicans อาการแสดงที่เด่นชัดที่สุดคืออาการคัน เชื่อว่าเกิดจากความเป็นด่างของเลือดประจำเดือน โดยมีอาการคันจะครอบคลุมบริเวณฝีเย็บด้วย หากคันเฉพาะบริเวณแคมใหญ่ควรคิดถึงการติดเชื้อราที่ผิวหนัง การรักษาด้วยยาเฉพาะที่ ได้แก่ยา ทาหรือยาเหน็บ ยากลุ่มนี้ทั้งครีมและยาเหน็บเป็น Oil-based ควรระวังเมื่อใช้ร่วมกับ Latex condom ยาทาเฉพาะที่ อาจทำให้มีการระคายเคืองหรือแสบร้อนได้ แต่จะไม่ทำให้แพ้ทั้งร่างกาย ดังนั้นพยาบาลต้องแนะนำการปฏิบัติตัวที่ถูกต้องกับโรคที่เป็น เช่น วิธีการเหน็บยา และการทายาตามแผนการรักษา"
+            },
+            {
+                id: 4,
+                text: "ผู้ป่วยหญิงเคยมีประจำเดือนมาแล้ว แต่ขาดหายไป แพทย์วินิจฉัยว่าเป็น Secondary amenorrhea สาเหตุเกิดจากความผิดปกติของอวัยวะใด",
+                choices: [
+                    { id: 1, text: "รังไข่เสื่อมสภาพก่อนวัย" },
+                    { id: 2, text: "มีความผิดปกติของต่อมใต้สมองส่วนหน้า" },
+                    { id: 3, text: "มดลูกไม่เจริญเติบโต" },
+                    { id: 4, text: "ต่อมไทรอยด์ทำงานผิดปกติรุนแรง" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>มีความผิดปกติของต่อมใต้สมองส่วนหน้า<br><br>เหตุผล: ภาวะไม่มีประจำเดือน (Primary amenorrhea) หมายถึงภาวะที่ไม่มีประจำเดือนเมื่อถึงอายุ15 ปี ในกรณีที่มีการพัฒนาทางเพศขั้นที่ 2 แล้ว (Secondary sexual characteristic) หรือภาวะที่ไม่มีประจำเดือนเมื่อถึงอายุ13 ปี ในกรณีที่ไม่มีการพัฒนาการทางเพศขั้นที่ 2 ซึ่งแตกต่างจากภาวะขาดระดู (Secondary amenorrhea) ที่หมายถึง ภาวะที่เคยมีประจำเดือนมาก่อนแล้วต่อมาขาดหายไป โดย ผู้ป่วยรายนี้เป็นชนิด Secondary amenorrhea ซึ่งสาเหตุเกิดจากความผิดปกติของต่อมใต้สมองส่วนหน้าหลั่งฮอร์โมนFSH และ LH"
+            },
+            {
+                id: 5,
+                text: "สตรีวัยหมดประจำเดือนได้รับฮอร์โมนทดแทน คำแนะนำเกี่ยวกับผลของการใช้ฮอร์โมนข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ช่วยให้กลับมามีประจำเดือนปกติเหมือนวัยสาว" },
+                    { id: 2, text: "ป้องกันมะเร็งเต้านมได้ 100%" },
+                    { id: 3, text: "ฮอร์โมนช่วยบรรเทาอาการได้แต่ไม่ทำให้อาการหายขาด" },
+                    { id: 4, text: "สามารถซื้อฮอร์โมนรับประทานเองได้โดยไม่ต้องปรึกษาแพทย์" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ฮอร์โมนช่วยบรรเทาอาการได้แต่ไม่ทำให้อาการหายขาด<br><br>เหตุผล: การหมดระดูแบ่งเป็น 2 ชนิดคือ 1. การหมดระดูตามธรรมชาติ ส่วนใหญ่จะเกิดขึ้นเมื่ออายุ 45-50 ปี 2 การหมดระดูที่เกิดจากการกระทำ เช่น การตัดรังไข่ทั้งสองข้าง การใช้รังสีรักษา หรือพยาธิสภาพของร่างกาย กลุ่มอาการที่เกิดขึ้น หลังหมดระดู คือ ร้อนวูบวาบ เหงื่อออกมาก ปวดศีรษะ ใจเต้นแรงเร็ว และอารมณ์แปรปรวนได้ ซึ่งเป็นผลจากการขาดฮอร์โมนเอสโตรเจน การรักษาด้วยการใช้ฮอร์โมนทดแทนจะช่วยบรรเทาอาการหมดประจำเดือน ช่วยป้องกันการเกิดภาวะกระดูกพรุน โรคหัวใจและหลอดเลือด แต่การใช้ฮอร์โมนรักษา ต้องอยู่ในดุลยพินิจของแพทย์ เพื่อป้องกันการเกิดภาวะแทรกซ้อน และผลข้างเคียงจากการใช้ฮอร์โมน"
+            },
+            {
+                id: 6,
+                text: "ผู้ป่วย Congestive Heart Failure มีอาการหอบเหนื่อยมาก ไอมีเสมหะเป็นฟองสีชมพู ฟังปอดมีเสียง Crepitation การพยาบาลอันดับแรกคือข้อใด",
+                choices: [
+                    { id: 1, text: "จัดท่านอนราบศีรษะต่ำ" },
+                    { id: 2, text: "ให้ O2 mask bag 10 LPM" },
+                    { id: 3, text: "เคาะปอดดูดเสมหะทันที" },
+                    { id: 4, text: "ให้ดื่มน้ำอุ่นมากๆ" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>ให้ O2 mask bag 10 LPM<br><br>เหตุผล: ผู้ป่วย Congestive heart failure มีอาการหายใจหอบ เหนื่อย มากขึ้น ไอเสมหะเป็นฟอง ขาบวมทั้งสองข้าง เป็นข้อบ่งชี้ว่าเป็นอาการและอาการแสดงของภาวะน้ำท่วมปอด การพยาบาลที่สำคัญลำดับแรกควรจะให้ออกซิเจนที่มีความเข้มข้นสูง คือ ให้ O2 mask with bag 10 LPM"
+            },
+            {
+                id: 7,
+                text: "ผู้ป่วยได้รับยา Streptokinase เพื่อละลายลิ่มเลือด พยาบาลควรเฝ้าระวังผลข้างเคียงอย่างไร",
+                choices: [
+                    { id: 1, text: "ตรวจระดับน้ำตาลในเลือด" },
+                    { id: 2, text: "สังเกตภาวะไข้สูงและหนาวสั่น" },
+                    { id: 3, text: "ติดตามค่าความเข้มข้นเลือดทุกชั่วโมง" },
+                    { id: 4, text: "ประเมินสัญญาณชีพทุก 15-30 นาที หาก SBP น้อยกว่า 90 mmHg. รายงานแพทย์" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>ประเมินสัญญาณชีพทุก 15-30 นาที หาก SBP น้อยกว่า 90 mmHg. รายงานแพทย์<br><br>เหตุผล: ผู้ป่วยได้รับยาละลายลิ่มเลือด Streptokinase มีโอกาสเกิดภาวะแทรกซ้อนจากผลข้างเคียงของยาโดยเฉพาะความดันโลหิตต่ำ ที่อาจนำไปสู่ภาวะ Shock หรือพร่องออกซิเจนได้ พยาบาลจึงต้องประเมินสัญญาณชีพทุก 15-30 นาที หาก SBPน้อยกว่า 90 mmHg. รายงานแพทย์"
+            },
+            {
+                id: 8,
+                text: "การรักษาหลัก (Major goal of therapy) ของผู้ป่วย Infective Endocarditis คือข้อใด",
+                choices: [
+                    { id: 1, text: "การผ่าตัดเปลี่ยนลิ้นหัวใจทันที" },
+                    { id: 2, text: "การให้ยาขับปัสสาวะปริมาณสูง" },
+                    { id: 3, text: "การจำกัดน้ำและเกลืออย่างเคร่งครัด" },
+                    { id: 4, text: "ดูแลให้ยาปฏิชีวนะตามแผนการรักษา" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>ดูแลให้ยาปฏิชีวนะตามแผนการรักษา<br><br>เหตุผล: ตามการรักษาหลัก Infective endocarditis ซึ่งเป็นMajor goal of therapy คือ การให้ยาฆ่าเชื้อตามแผนการรักษาอย่างเคร่งครัด"
+            },
+            {
+                id: 9,
+                text: "ผู้ป่วยรับประทานยา Warfarin ตรวจค่า INR ได้ 6 คำแนะนำการปฏิบัติตัวข้อใดสำคัญที่สุด",
+                choices: [
+                    { id: 1, text: "รับประทานผักใบเขียวมากๆ เพื่อเพิ่มวิตามิน K" },
+                    { id: 2, text: "ออกกำลังกายหนักๆ ได้ตามปกติ" },
+                    { id: 3, text: "หลีกเลี่ยงการกระทบกระแทกของร่างกาย" },
+                    { id: 4, text: "เพิ่มขนาดยาเองถ้ารู้สึกดีขึ้น" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>หลีกเลี่ยงการกระทบกระแทกของร่างกาย<br><br>เหตุผล: ผู้ป่วยได้รับยา Warfarin (Anticoagulant) มีเป้าหมายให้ระดับINR 2-3 ถ้า INR 5-9 ต้องระวังภาวะเสี่ยงต่อการมีเลือดออกของอวัยวะในร่างกาย ต้องแนะนำเกี่ยวกับการหลีกเลี่ยงกิจกรรมที่ทำให้เกิดภาวะเลือดออก เช่น การกระทบกระแทก การใช้แปรงสีฟันขนอ่อนนุ่ม สังเกตอาการเลือดออกตามร่างกาย เช่น เลือดออกตามไรฟัน ถ่ายเป็นเลือดฯ ซึ่งการหยุดยาต้องอยู่ในดุลยพินิจของแพทย์"
+            },
+            {
+                id: 10,
+                text: "ผู้ป่วยใส่ท่อช่วยหายใจ มีไข้ เสมหะขาวขุ่นปนเหลือง ฟังปอดมีเสียง Crepitation ผลเพาะเชื้อพบ Acinetobacter baumannii การพยาบาลที่สำคัญที่สุดเพื่อกำจัดแหล่งเชื้อคือข้อใด",
+                choices: [
+                    { id: 1, text: "ดูดเสมหะ" },
+                    { id: 2, text: "พลิกตัวทุก 2 ชั่วโมง" },
+                    { id: 3, text: "ดูแลความสะอาดปากฟัน" },
+                    { id: 4, text: "ให้อาหารทางสายยางแบบหยด" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ดูดเสมหะ<br><br>เหตุผล: มีเสมหะขาวขุ่น ปนเหลือง ฟังปอดมีเสียง Crepitation ผล Sputum Culture พบเชื้อ acinetobacter baumannii แสดงถึงผู้ป่วยมี VAP (Ventilation association pneumonia) ตามหลักของการพยาบาลที่สำคัญ ประกอบด้วย ดูดเสมหะ ล้างมือก่อนและหลังให้การพยาบาล การทำความสะอาดปากฟัน การป้องกันการสำลักอาหาร การพลิกตะแคงตัว ซึ่งการพยาบาลที่สำคัญที่สุดของผู้ป่วยรายนี้คือการดูดเสมหะเพื่อ remove source of infection ออกจากระบบทางเดินหายใจ"
+            },
+            {
+                id: 11,
+                text: "ผู้ป่วยเป็น Empyema thoracis ใส่สายระบายทรวงอก (ICD) หลักการพยาบาลที่สำคัญที่สุดคือข้อใด",
+                choices: [
+                    { id: 1, text: "หมั่นบีบรูดสายยางบ่อยๆ" },
+                    { id: 2, text: "เปลี่ยนขวดรองรับทุกวัน" },
+                    { id: 3, text: "เปิดจุกระบายอากาศเป็นระยะ" },
+                    { id: 4, text: "ตรวจสอบการทำงานของ ICD ให้อยู่ในระบบปิด" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>ตรวจสอบการทำงานของ ICD ให้อยู่ในระบบปิด<br><br>เหตุผล: ผู้ป่วย Empyema thoracis ทำให้กลไกการหายใจและการแลกเปลี่ยนก๊าซผิดปกติ จึงต้องได้รับการรักษาโดยการใส่ ICD เพื่อระบายหนอง การพยาบาลผู้ป่วยใส่ ICD ต้องดูแลให้ ICD ให้อยู่ในระบบปิดตลอดเวลา ดูแลสายไม่ให้หักพับงอ ไม่ให้ตกท้องช้าง หรือนอนทับเพราะจะทำให้เกิดแรงดันกลับเข้าไปในช่องเยื่อหุ้มปอดและอุดกั้นการระบายอากาศและของเหลว รวมทั้งต้องประเมินการเกิด subcutaneous emphysema และไม่ให้บีบรูดสายเนื่องจากจะทำให้เกิดextreme negative pressure และเกิดอันตรายกับปอดได้"
+            },
+            {
+                id: 12,
+                text: "ผู้ป่วย COPD มีอาการกำเริบ หายใจหอบเหนื่อยมาก ซึมลง เหงื่อออก ตัวเย็น O2 sat 80% พยาบาลควรเตรียมการพยาบาลใดเป็นลำดับแรก",
+                choices: [
+                    { id: 1, text: "พ่นยาขยายหลอดลม" },
+                    { id: 2, text: "เตรียมอุปกรณ์ใส่ท่อช่วยหายใจ" },
+                    { id: 3, text: "เคาะปอดระบายเสมหะ" },
+                    { id: 4, text: "สอนการหายใจแบบ Pursed lip breathing" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>เตรียมอุปกรณ์ใส่ท่อช่วยหายใจ<br><br>เหตุผล: ผู้ป่วยรายนี้เป็น COPD ที่มีอาการกำเริบรุนแรง มีอาการและอาการแสดงที่สำคัญ คือ กระสับกระส่าย กระวนกระวาย ชีพจรเต้นเร็ว หายใจลำบาก เหนื่อยหอบ เหงื่อออก ตัวเย็น O2 sat 80% จึงจำเป็นต้องช่วยเหลืออย่างเร่งด่วน ซึ่งการใส่ท่อช่วยหายใจเพื่อใช้เครื่องช่วยหายใจเป็นการป้องกันภาวะ Respiratory failure"
+            },
+            {
+                id: 13,
+                text: "ผู้ป่วยใส่เครื่องช่วยหายใจ มีอาการต้านเครื่อง (Fighting) หายใจหอบ พยาบาลควรประเมินสิ่งใดเป็นอันดับแรก",
+                choices: [
+                    { id: 1, text: "ฟังเสียงปอด" },
+                    { id: 2, text: "เจาะก๊าซในเลือดแดง" },
+                    { id: 3, text: "เพิ่มออกซิเจนทันที" },
+                    { id: 4, text: "ให้ยานอนหลับ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ฟังเสียงปอด<br><br>เหตุผล: ผู้ป่วยหายใจไม่สัมพันธ์กับเครื่องช่วยหายใจ หลังใส่ท่อช่วยหายใจ อาจเกิดจากผู้ป่วยมีพยาธิสภาพที่ปอดทำให้มีอาการเหนื่อยหอบและมีไข้ ส่งผลให้ร่างกายมีความต้องการออกซิเจนสูงขึ้น นอกจากนี้ผู้ป่วยมักมีเสมหะมาก ดังนั้น จึงต้องฟังเสียงปอดเพื่อประเมินสภาพผู้ป่วยก่อนให้การพยาบาลและรักษาที่เหมาะสมต่อไป"
+            },
+            {
+                id: 14,
+                text: "ผู้ป่วย Leukemia ตรวจเลือดพบ Blast cell 80% การจัดสภาพแวดล้อมข้อใดเหมาะสมที่สุด",
+                choices: [
+                    { id: 1, text: "ห้องรวมที่มีอากาศถ่ายเทสะดวก" },
+                    { id: 2, text: "จัดผู้ป่วยให้อยู่ในห้องแยก" },
+                    { id: 3, text: "ห้องที่มีญาติเฝ้าได้หลายคน" },
+                    { id: 4, text: "ห้องใกล้เคาน์เตอร์พยาบาลเพื่อสังเกตอาการ" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>จัดผู้ป่วยให้อยู่ในห้องแยก<br><br>เหตุผล: ผู้ป่วย Leukemiaตรวจเลือดพบมีเม็ดเลือดขาวสูงมาก แต่เป็นเซลล์ตัวอ่อน (blast cell) 80% ซึ่งยังไม่สามารถทำงานได้ ทำให้เสี่ยงต่อการติดเชื้อได้ง่าย ดังนั้นจึงต้องจัดให้ผู้ป่วยอยู่ในห้องแยก"
+            },
+            {
+                id: 15,
+                text: "ผู้ป่วย Aplastic anemia มีค่าเกล็ดเลือด 15,000 cell/mm3 ปัญหาการพยาบาลที่สำคัญที่สุดคือข้อใด",
+                choices: [
+                    { id: 1, text: "ภาวะซีด" },
+                    { id: 2, text: "ภาวะเลือดออกง่าย" },
+                    { id: 3, text: "เสี่ยงต่อการติดเชื้อ" },
+                    { id: 4, text: "ภาวะขาดออกซิเจน" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>ภาวะเลือดออกง่าย<br><br>เหตุผล: ผู้ป่วย Aplastic anemia มีความผิดปกติของเม็ดเลือดแดง เม็ดเลือดขาว และเกล็ดเลือด ปัญหาที่สำคัญที่สุด คือ เกล็ดเลือดที่ต่ำกว่า 20,000 cell/mm3 อาจเกิด Spontaneous bleeding ได้ จึงต้องป้องกันภาวะเลือดออกง่าย"
+            },
+            {
+                id: 16,
+                text: "ผู้ป่วยมีอาการปวดขาขวารุนแรง เท้าเย็น คลำชีพจรหลังเท้าไม่ได้ Capillary refill 5 วินาที พยาบาลควรปฏิบัติอย่างไร",
+                choices: [
+                    { id: 1, text: "ประคบอุ่นบริเวณขาเพื่อขยายหลอดเลือด" },
+                    { id: 2, text: "รายงานแพทย์" },
+                    { id: 3, text: "ยกปลายเท้าสูงเพื่อลดบวม" },
+                    { id: 4, text: "นวดเบาๆ เพื่อเพิ่มการไหลเวียน" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>รายงานแพทย์<br><br>เหตุผล: ผู้ป่วยที่มีภาวะ Acute limp ischemia โดยดูจากปวดที่ขาข้างขวา ปวดมากเวลาเดิน นั่งพักอาการปวดทุเลาลง พบเท้าขวาเย็น dorsalis pedis pulseที่เท้าขวาไม่ได้ ตรวจ capillary refill ได้ 5วินาที จำเป็นต้องรายงานแพทย์อย่างเร่งด่วนเพื่อให้ยา Anticoagulantซึ่งการประเมินการไหลเวียนของหลอดเลือดแดงส่วนปลายต้องใช้หลักประเมิน7 P ได้แก่ Pain, Pokilothermia, Pallor, Paralysis, Pulselessness, Puffiness, Paresthesia"
+            },
+            {
+                id: 17,
+                text: "ผู้ป่วยมีอาการปวดน่อง ขาบวม ตรวจ Homan's sign ให้ผลบวก การพยาบาลข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ให้นอนพักบนเตียง" },
+                    { id: 2, text: "กระตุ้นให้เดินออกกำลังกาย" },
+                    { id: 3, text: "นวดบริเวณน่องแรงๆ" },
+                    { id: 4, text: "ประคบอุ่นสลับเย็น" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ให้นอนพักบนเตียง<br><br>เหตุผล: อาการร้อนบริเวณน่อง กดเจ็บ ปวดมากเมื่อกระดกปลายเท้าขึ้น (Homans sign +ve) เป็นอาการแสดงของ Deep Vein Thrombosis จึงต้องดูแลให้นอนพักบนเตียง เพราะการเคลื่อนไหวหรือทำกิจกรรมอาจทำให้เกิดลิ่มเลือดหลุดลอยไปและเกิด Pulmonary embolism ได้"
+            },
+            {
+                id: 18,
+                text: "ผู้ป่วยหลังผ่าตัดในช่องปาก อาจพบอาการแทรกซ้อนใดได้บ้าง",
+                choices: [
+                    { id: 1, text: "ตาบอดสี" },
+                    { id: 2, text: "ชาบริเวณแผลผ่าตัด" },
+                    { id: 3, text: "หูหนวก" },
+                    { id: 4, text: "ลิ้นไก่สั้น" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>ชาบริเวณแผลผ่าตัด<br><br>เหตุผล: ผู้ป่วยรู้สึกชาเหงือกบริเวณที่ผ่าตัด เพราะเส้นประสาทบางส่วนที่ผ่านบริเวณนี้ถูกตัดไป นอกจากนี้ผู้ป่วยจะมีปัญหาใบหน้าบวมและขอบตาซ้ำเนื่องจากได้รับการกระทบกระเทือนจากการผ่าตัด ดังนั้น หลังการผ่าตัดควรให้ผู้ป่วยนอนศีรษะสูงและประคบด้วยความเย็นเพื่อบรรเทาอาการปวดและลดบวมบริเวณฟัน และเกิดปัญหาเลือดออกที่แผลผ่าตัด ดังนั้นต้องระวังไม่ให้กระทบกระเทือนบริเวณแผลผ่าตัดในปาก ส่วนปัญหาการมองเห็นลดลง จะพบในผู้ป่วยผ่าตัดไซนัสโดยการใส่ Endoscope ผ่านช่องจมูก ปัญหาหูอื้อและการได้ยินเสียงลดลง จะพบในผู้ป่วยที่ใส่ Posterior nasal packing หลังผ่าตัดช่องจมูกหรือมีเลือดกำเดาออกบริเวณโพรงจมูกด้านหลัง"
+            },
+            {
+                id: 19,
+                text: "ผู้ป่วยหลังผ่าตัด Tonsillectomy 8 ชั่วโมง ไอมีเสมหะปนเลือด การพยาบาลเบื้องต้นคือข้อใด",
+                choices: [
+                    { id: 1, text: "ประคบเย็นบริเวณลำคอ" },
+                    { id: 2, text: "ให้ดื่มน้ำอุ่นจัด" },
+                    { id: 3, text: "ให้กลั้วคอแรงๆ" },
+                    { id: 4, text: "ดูดเสมหะลึกๆ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ประคบเย็นบริเวณลำคอ<br><br>เหตุผล: หลังผ่าตัด Tonsillectomy with Adenoidectomy 8 ชั่วโมง ไอมีเสมหะปนเลือด เป็นอาการที่บ่งบอกถึงความจำเป็นที่ต้องช่วยห้ามเลือดด้วยความเย็นเพื่อให้หลอดเลือดหดตัว"
+            },
+            {
+                id: 20,
+                text: "ผู้ป่วยได้รับยาแก้ปวดผ่านเครื่อง PCA และบ่นปวดแผล Pain score 8/10 คำแนะนำการพยาบาลคือข้อใด",
+                choices: [
+                    { id: 1, text: "รอให้ครบเวลาก่อนค่อยกดยา" },
+                    { id: 2, text: "แนะนำให้ผู้ป่วยกดปล่อยยาแก้ปวดเมื่อรู้สึกปวด" },
+                    { id: 3, text: "ให้ญาติเป็นคนกดยาให้" },
+                    { id: 4, text: "ปรับลดขนาดยาลง" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>แนะนำให้ผู้ป่วยกดปล่อยยาแก้ปวดเมื่อรู้สึกปวด<br><br>เหตุผล: Morphine จะออกฤทธิ์ลดปวดภายใน 15-30 นาที การให้ยาเป็นครั้งคราวเมื่อต้องการจะทำให้ยาอยู่ใน Serum ไม่คงที่ ทำให้ประสิทธิผลในการบรรเทาปวดไม่ดีพอ ในผู้ป่วยวิกฤติจึงควรให้ยา Opioid อย่างต่อเนื่อง ผู้ป่วยรายนี้ Pain score 8/10 จัดอยู่ในระดับSevere pain ซึ่งการจัดการความเจ็บปวดในระดับนี้จำเป็นต้องใช้Opioid ตามการตอบสนองของผู้ป่วย โดยผู้ป่วยรายนี้สามารถกดปล่อยยาผ่านเครื่อง PCA (Patient control analgesia) ด้วยตนเอง"
+            },
+            {
+                id: 21,
+                text: "ผู้ป่วยมีไข้สูง ปวดศีรษะรุนแรง คอแข็ง (Stiffness neck) ตรวจ Brudzinski's sign และ Kernig's sign ให้ผลบวก น่าจะเป็นโรคใด",
+                choices: [
+                    { id: 1, text: "Meningitis" },
+                    { id: 2, text: "Encephalitis" },
+                    { id: 3, text: "Brain Tumor" },
+                    { id: 4, text: "Stroke" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>Meningitis<br><br>เหตุผล: Meningitis มีอาการ คือ มีไข้ หัวใจเต้นเร็ว ปวดศีรษะมาก หนาวสั่น คลื่นไส้อาเจียน ซึม ชัก อาจมีรอยช้ำหรือผื่นแดงๆ (Petechial or hemorrhagic rash) ตรวจร่างกายพบ Stiffness neck, Brudzinski's sign positive, Kernig's sign positive, Photophobia ซึ่งการติดเชื้อไวรัสและแบคทีเรียแยกกันโดยลักษณะของน้ำไขสันหลัง ถ้าติดเชื้อแบคทีเรียน้ำไขสันหลังจะขุ่น แต่ถ้าติดเชื้อไวรัสจะพบว่าน้ำไขสันหลังใส"
+            },
+            {
+                id: 22,
+                text: "ผู้ป่วย Brain abscess ขนาด 2 cm. การรักษาหลักคือข้อใด",
+                choices: [
+                    { id: 1, text: "การผ่าตัดระบายหนอง" },
+                    { id: 2, text: "การฉายรังสี" },
+                    { id: 3, text: "การให้ยาลดสมองบวม" },
+                    { id: 4, text: "ให้ยาปฏิชีวนะตามแผนการรักษาอย่างเคร่งครัด" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>ให้ยาปฏิชีวนะตามแผนการรักษาอย่างเคร่งครัด<br><br>เหตุผล: ผู้ป่วยปวดศีรษะไข้สูง พูดสับสน ชัก CT scan พบbrain abscess 2x2.5 cm. บริเวณ Frontal lobe จำเป็นต้องรักษาด้วยยาปฏิชีวนะที่มี Bioaviailability สูงทางหลอดเลือดดำนาน 4-8 สัปดาห์ จึงจะมีประสิทธิภาพเข้าถึงเนื้อสมองได้ดี แต่ถ้าขนาดฝีใหญ่กว่า 2.5 cm. ต้องรักษาด้วยการผ่าตัด"
+            },
+            {
+                id: 23,
+                text: "ผู้ป่วยสงสัยเป็น Guillain-Barre Syndrome (GBS) มักมีประวัติการเจ็บป่วยในอดีตข้อใด",
+                choices: [
+                    { id: 1, text: "อุบัติเหตุศีรษะกระแทก" },
+                    { id: 2, text: "ผ่าตัดกระดูกสันหลัง" },
+                    { id: 3, text: "เป็นโรคเบาหวานมา 10 ปี" },
+                    { id: 4, text: "20 วันก่อนมีอาการไข้ ปวดเมื่อยตามตัว แพทย์บอกเป็นไข้หวัดใหญ่" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>20 วันก่อนมีอาการไข้ ปวดเมื่อยตามตัว แพทย์บอกเป็นไข้หวัดใหญ่<br><br>เหตุผล: GBS เป็นกลุ่มอาการที่เกิดขึ้นอย่างเฉียบพลันหรือกิ่งเฉียบพลัน โดยจะมีอัมพาตของ Motor neurons ส่วนกลาง ทำให้มีอาการอ่อนปวกเปียก (Flaccidity) อาการอ่อนแรงมักจะเริ่มจากขาลุกลามมาที่แขนและลำตัว (Ascending paralysis) ร่วมกับอาการชาและสูญเสีย Reflexซึ่งเป็นผลมาจาการอักเสบและมีการทำลายของปลอกหุ้มประสาท (Demyelineation)ของระบบประสาทส่วนปลาย สาเหตุยังไม่ทราบแน่ชัดแต่ส่วนใหญ่เชื่อว่าเกิดจากปฏิกิริยาแพ้ (Allergy) หรือการตอบสนองแบบภูมิต้านทานตัวเอง (Autoimmune) ซึ่งพบว่ามีความเกี่ยวเนื่องจากการติดเชื้อประมาณ50-65 ของผู้ป่วย GBS จะมีการติดเชื้อไม่เฉพาะเจาะจง ก่อนมีอาการประมาณ 10-30 วัน มักจะเป็นอาการติดเชื้อระบบทางเดินหายใจหรือทางเดินอาหาร การติดเชื้อส่วนใหญ่เป็นเชื้อไวรัส เช่น Cytomegalovirus, Parainfluenza, Herpes Mycoplasma และหัด"
+            },
+            {
+                id: 24,
+                text: "ผู้ป่วยหลังผ่าตัด Aneurysm Clipping การควบคุมความดันโลหิตควรอยู่ในเกณฑ์ใดเพื่อป้องกัน Re-bleeding และ Cerebral ischemia",
+                choices: [
+                    { id: 1, text: "SBP < 100 mmHg" },
+                    { id: 2, text: "SBP 100-120 mmHg" },
+                    { id: 3, text: "SBP > 180 mmHg" },
+                    { id: 4, text: "รายงานแพทย์พิจารณาให้ยาลดความดัน Keep SBP 140-160 mmHg" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>รายงานแพทย์พิจารณาให้ยาลดความดัน Keep SBP 140-160 mmHg<br><br>เหตุผล: ภาวะแทรกซ้อนที่สำคัญที่สุดหลังผ่าตัด Aneurysm Clipping คือ Clipping หลุด ทำให้มี Re-bleeding ส่งผลทำให้เกิด IICP การกดเนื้อเยื่อสมอง สมองขาดออกซิเจน การไหลเวียนเลือดในสมองลดลงและสมองเคลื่อน ดังนั้นการพยาบาลที่สำคัญที่สุดเพื่อป้องกันภาวะ Re-bleeding จาก Clipping หลุด คือการ control BP และ SBP ควรอยู่ระหว่าง 140 - 160 mmHg ผู้ป่วย Rupture Aneurysm with SAH ถ้า SBP น้อยกว่า 160 mmHg จะทำให้เกิด Re-bleeding ถ้า SBP มากกว่า 140 mmHg เสี่ยงต่อแรงดันกำซาบ (Cerebral Perfusion Pressure : CPP) ในสมองไม่เพียงพอ ค่าปกติ 71 - 100 mmHg."
+            },
+            {
+                id: 25,
+                text: "ผู้ป่วยหลังทำ Ventriculostomy พบแผลผ่าตัดโป่งตึง จุดหยดน้ำไขสันหลังสูงเกินไป (8 cm) ทำให้ระบายได้น้อย พยาบาลควรทำอย่างไร",
+                choices: [
+                    { id: 1, text: "บีบสายระบาย" },
+                    { id: 2, text: "เปลี่ยนถุงรองรับ" },
+                    { id: 3, text: "ปรับเตียงให้ศีรษะต่ำ" },
+                    { id: 4, text: "รายงานแพทย์เพื่อพิจารณาปรับจุดหยดของน้ำไขสันหลังให้ต่ำลง" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>รายงานแพทย์เพื่อพิจารณาปรับจุดหยดของน้ำไขสันหลังให้ต่ำลง<br><br>เหตุผล: ผู้ป่วยหลังทำ Craniectomy with Ventriculostomy แล้วพบว่าแผลผ่าตัดโป่งตึง ความสูงของจุดหยดของน้ำไขสันหลัง 8 cm. ซึ่งสูงเกินไปทำให้น้ำไขสันหลังออกน้อย จะทำให้เกิดภาวะ IICP ได้จึงต้องปรับระดับจุดหยดของน้ำไขสันหลัง ซึ่งต้องรายงานแพทย์เพื่อพิจารณาปรับจุด"
+            },
+            {
+                id: 26,
+                text: "ผู้ป่วย Osteomyelitis จากเชื้อ Staphylococcus aureus การรักษาที่สำคัญคือข้อใด",
+                choices: [
+                    { id: 1, text: "ใส่เฝือกปูน" },
+                    { id: 2, text: "ทำกายภาพบำบัด" },
+                    { id: 3, text: "ให้ยาปฏิชีวนะตามแผนการรักษา" },
+                    { id: 4, text: "ประคบร้อนบริเวณที่อักเสบ" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ให้ยาปฏิชีวนะตามแผนการรักษา<br><br>เหตุผล: เชื้อที่เป็นสาเหตุที่ทำให้เกิด Osteomyelitis ส่วนใหญ่เป็นเชื้อStaphylococcus aureus จึงต้องให้ยาปฏิชีวนะที่มีผลต่อเชื้อ Staphylococcus aureus ตามแผนการรักษาเป็นเวลา 4-6 สัปดาห์"
+            },
+            {
+                id: 27,
+                text: "ผู้ป่วยใส่เฝือกขายาว มีอาการปวดมาก ชาปลายเท้า ปลายเท้าซีดเย็น เป็นภาวะแทรกซ้อนเกิดจากสาเหตุใด",
+                choices: [
+                    { id: 1, text: "เส้นเลือด เส้นประสาทถูกกด" },
+                    { id: 2, text: "กระดูกติดผิดรูป" },
+                    { id: 3, text: "การติดเชื้อในกระดูก" },
+                    { id: 4, text: "กล้ามเนื้อลีบ" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>เส้นเลือด เส้นประสาทถูกกด<br><br>เหตุผล: ภาวะแทรกซ้อนที่สำคัญจากการใส่เฝือกชนิด Long Leg Cast คือ Compartment syndrome ได้ จึงต้องประเมิน 7 P ประกอบด้วย Pain, Pokilothermia, Pallor Paralysis Pulselessness Puffiness Paresthesia ซึ่งเกิดจากภาวะเส้นเลือด และเส้นประสาทถูกกด ผู้ป่วยจะมีอาการปวดขามาก และชาปลายเท้า ขยับขาข้างที่หักไม่ได้ ทำให้ปลายเท้าบวม ซีด เย็น"
+            },
+            {
+                id: 28,
+                text: "ผู้ป่วย on Skeletal traction ขาขวามีอาการบวม ปวดเล็กน้อย การพยาบาลเบื้องต้นคือข้อใด",
+                choices: [
+                    { id: 1, text: "ใช้ผ้ารองปลายเท้าสูง" },
+                    { id: 2, text: "ปลดตุ้มน้ำหนักออก" },
+                    { id: 3, text: "คลายเชือกดึง" },
+                    { id: 4, text: "ประคบร้อน" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ใช้ผ้ารองปลายเท้าสูง<br><br>เหตุผล: ผู้ป่วย on Skeletal traction บ่นปวดเล็กน้อย และขาขวา บวม แสดงว่ามีปัญหาการไหลเวียนเลือดกลับจากอวัยวะส่วนปลายลดลง ทำให้มีอาการบวม การแก้ปัญหาเบื้องต้นคือ การยกบริเวณอวัยวะส่วนปลายให้สูงขึ้นเพื่อส่งเสริมการไหลเวียนกลับของเลือด"
+            },
+            {
+                id: 29,
+                text: "คำแนะนำสำหรับผู้ป่วยหลังผ่าตัด Stapedectomy ข้อใดถูกต้อง",
+                choices: [
+                    { id: 1, text: "ให้ก้มศีรษะมากๆ ได้ทันที" },
+                    { id: 2, text: "ให้เป่าลูกโป่งบริหารปอด" },
+                    { id: 3, text: "ระวังการเกิดอุบัติเหตุจากการเวียนศีรษะ" },
+                    { id: 4, text: "นอนทับหูข้างที่ผ่าตัดได้เลย" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ระวังการเกิดอุบัติเหตุจากการเวียนศีรษะ<br><br>เหตุผล: การรักษาความผิดปกติของกระดูกหูและกระดูก Mastoid โดยการผ่าตัดStapedectomy เพื่อแก้ไขโดยการใส่กระดูกเทียม (พวก Teflonหรือ Polyethylene tube) หลังผ่าตัดต้องแนะนำและดูแลดังนี้1. ห้ามก้มมากๆ ห้ามยกของหนักและห้ามขึ้นเครื่องบินเพราะท่ออาจหลุดได้ 2. นอนราบตะแคงข้างที่ไม่ได้ผ่าตัด ถ้าไม่อาเจียนให้หนุนหมอนได้ 3. หลังผ่าตัดถ้าไม่มีอาการคลื่นไส้อาเจียนให้เริ่มรับประทานอาหารอ่อนได้แต่ให้เคี้ยวด้านตรงข้ามที่ผ่าตัด4. ถ้ามีอาการเวียนศีรษะให้นอนพักและระวังอุบัติเหตุขณะเคลื่อนไหว5. ติดตามประเมินภาวะปากเบี้ยว ตาปิดไม่สนิท ชาที่หน้า"
+            },
+            {
+                id: 30,
+                text: "ผู้ป่วยหลังทำ Myringotomy ใส่ท่อระบายในแก้วหู การดูแลตนเองที่สำคัญคือข้อใด",
+                choices: [
+                    { id: 1, text: "ระวังไม่ให้น้ำเข้าหู" },
+                    { id: 2, text: "หมั่นล้างรูหูด้วยน้ำเกลือ" },
+                    { id: 3, text: "ใช้ไม้พันสำลีเช็ดลึกๆ" },
+                    { id: 4, text: "หยอดหูด้วยยาปฏิชีวนะทุกวัน" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ระวังไม่ให้น้ำเข้าหู<br><br>เหตุผล: ลักษณะแผลหลังทำ Myringotomy ผู้ป่วยจะมีแผลเล็กๆ เนื่องจากการผ่าตัดเป็นการเจาะแก้วหู โดยผ่านทางรูหูและดูดน้ำในหูชั้นกลางออกใส่ท่อปรับความดันไว้ในแก้วหู จึงไม่ต้องทำแผลใดๆ แต่ต้องระวังไม่ให้น้ำเข้าหู"
+            },
+            {
+                id: 31,
+                text: "อาการแสดงที่สำคัญของโรคต้อหิน (Glaucoma) เฉียบพลัน คือข้อใด",
+                choices: [
+                    { id: 1, text: "ตามัวค่อยเป็นค่อยไป" },
+                    { id: 2, text: "เห็นจุดดำลอยไปมา" },
+                    { id: 3, text: "คันตา น้ำตาไหล" },
+                    { id: 4, text: "ปวดตา มองเห็นแสงสีรุ้งรอบดวงไฟ" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>ปวดตา มองเห็นแสงสีรุ้งรอบดวงไฟ<br><br>เหตุผล: ผู้ป่วยมีความผิดปกติทางตาโดยเฉพาะอาการปวดตา เป็นภาวะเร่งด่วนที่ต้องได้รับการรักษา เนื่องจากอาการของต้อหิน (Glaucoma)จะมีอาการปวดตามาก มองเห็นแสงสีรุ้งรอบดวงไฟ บางรายปวดตามาก จนมีอาการคลื่นไส้อาเจียน หรือตามัวอย่างรวดเร็ว ซึ่งต้องรีบไปรับการรักษา เนื่องจากภาวะความดันในลูกตาสูง ในต้อหิน อาจทำให้ทำลายจอประสาทตาและทำให้เกิดการสูญเสียการมองเห็นอย่างถาวร"
+            },
+            {
+                id: 32,
+                text: "ผู้ป่วยมีเลือดออกในช่องหน้าลูกตา (Traumatic Hyphema) การพยาบาลที่สำคัญคือข้อใด",
+                choices: [
+                    { id: 1, text: "ให้เดินออกกำลังกายเบาๆ" },
+                    { id: 2, text: "อ่านหนังสือแก้เครียด" },
+                    { id: 3, text: "นอนพักบนเตียงตลอดเวลา" },
+                    { id: 4, text: "ก้มหน้าทำความสะอาดพื้นได้" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>นอนพักบนเตียงตลอดเวลา<br><br>เหตุผล: การรักษาผู้ป่วยอุบัติเหตุทางตาที่มีภาวะ Traumatic hyphema การรักษาพยาบาลเบื้องต้น มีดังนี้ 1. ให้นอนพักบนเตียงตลอดเวลา ลุกจากเตียงเท่าที่จำเป็น 2. ศีรษะสูงประมาณ 30-45 องศา 3. ดูแลไม่ให้มีอาการท้องผูก เบ่งถ่ายอุจจาระ การไอ จามเพราะทำให้ความดันในลูกตาสูงและเลือดออกซ้ำได้ 4. รับประทานยาแก้ปวดและยาคลายเครียดเท่าที่จำเป็น5. ดูแลให้ได้รับยาหยอดขยายม่านตาตามแผนการรักษา"
+            },
+            {
+                id: 33,
+                text: "ผู้ป่วยหลังผ่าตัดกระเพาะอาหาร (Gastrojejunostomy) มีอาการใจสั่น แน่นท้อง ท้องเสีย หลังทานอาหาร เรียกว่าภาวะใด",
+                choices: [
+                    { id: 1, text: "Peritonitis" },
+                    { id: 2, text: "Gastritis" },
+                    { id: 3, text: "Dumping syndrome" },
+                    { id: 4, text: "Ileus" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>Dumping syndrome<br><br>เหตุผล: ภายหลังการรับการผ่าตัด Gastrojejunostomy สามารถเกิดอาการDumping syndrome ได้เนื่องจากกระเพาะอาหารถูกตัดต่อให้สั้นลง ทำให้การลำเลียงอาหารได้รวดเร็วขึ้น ร่างกายจะมีการดึงน้ำจากหลอดเลือดเข้าสู่ Lumenทำให้ปริมาณน้ำในลำไส้เพิ่มขึ้น น้ำในหลอดเลือดลดลง ผู้ป่วยจะมีอาการใจสั่น ปวดแน่นท้อง ท้องเสียและมึนศีรษะ หลังรับประทานอาหารได้"
+            },
+            {
+                id: 34,
+                text: "อาหารที่เหมาะสมสำหรับผู้ป่วยโรคกระเพาะอาหารอักเสบเฉียบพลัน (Acute Gastritis) คือข้อใด",
+                choices: [
+                    { id: 1, text: "ข้าวต้มไก่ นมสด" },
+                    { id: 2, text: "แกงส้มปลาช่อน" },
+                    { id: 3, text: "ยำวุ้นเส้น" },
+                    { id: 4, text: "ข้าวผัดกระเพรา" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>ข้าวต้มไก่ นมสด<br><br>เหตุผล: ผู้ป่วยมีอาการของโรค Acute gastritis คือมีอาการ ปวดจุกใต้ลิ้นปี่ แน่นท้อง ท้องอืด หลังรับประทานอาหารอาการปวดดีขึ้น ลักษณะอาหารที่ควรเลือกควรมีลักษณะ ดังนี้ 1. อ่อนนุ่มไม่มีกากใย ละเอียด เปื่อย นุ่ม 2. รสอ่อน 3. ช่วยทำให้ความเป็นกรดในกระเพาะอาหารลดลง อาหารไขมันมีฤทธิ์เป็นกลาง และอาหารจำพวกโปรตีน เช่น ไข่ นม มีคุณสมบัติเป็นบัฟเฟอร์ สามารถทำลายฤทธิ์กรดหรือด่างที่สูงเกินไป จึงเหมาะในการช่วยลดกรดในกระเพาะอาหาร 4. ควรเป็นอาหารที่อยู่ในกระเพาะอาหารได้นานพอควร เพื่อทำให้ฤทธิ์ของกรดในกระเพาะลดลง เพราะฉะนั้น ข้าวต้มไก่ นมสด จึงเป็นอาหารที่เหมาะสม เนื่องจากมีกากใยน้อย และมีนม ช่วยลดกรดในกระเพาะ"
+            },
+            {
+                id: 35,
+                text: "ผู้ป่วยอาเจียนเป็นเลือด ถ่ายดำ ประวัติกินยาแก้ปวด การพยาบาลอันดับแรกคือข้อใด",
+                choices: [
+                    { id: 1, text: "งดน้ำและอาหาร" },
+                    { id: 2, text: "ให้ยาลดกรดทันที" },
+                    { id: 3, text: "สวนอุจจาระ" },
+                    { id: 4, text: "ส่งเอกซเรย์คอมพิวเตอร์" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>งดน้ำและอาหาร<br><br>เหตุผล: ผู้ป่วยมาด้วยอาการปวดท้อง อาเจียนเป็นเลือด 1 ครั้ง มีประวัติถ่ายอุจจาระมีสีดำ เหนียว กลิ่นเหม็น เป็นมา 3 วัน เคยซื้อยาชุดมารับประทานเพื่อบรรเทาอาการปวดหลัง เป็นภาวะเลือดออกในทางเดินอาหาร พยาบาลจึงควรงดน้ำและอาหารเป็นอันดับแรก จากนั้นรายงานแพทย์ ประเมินภาวะซีด ให้สารน้ำทางหลอดเลือดดำ รวมถึงสวนล้างกระเพาะอาหารตามแผนการรักษา"
+            },
+            {
+                id: 36,
+                text: "คำแนะนำการปฏิบัติตัวสำหรับผู้ป่วยหลังผ่าตัดริดสีดวงทวาร (Hemorrhoidectomy) ข้อใด ไม่ถูกต้อง",
+                choices: [
+                    { id: 1, text: "รับประทานอาหารที่มีกากใย" },
+                    { id: 2, text: "ดื่มน้ำมากๆ" },
+                    { id: 3, text: "ฝึกขมิบกล้ามเนื้อหูรูดทวารหนัก" },
+                    { id: 4, text: "หลีกเลี่ยงการเบ่งถ่าย" }
+                ],
+                correct: 3,
+                explanation: "<strong>ตอบ ข้อ 3</strong><br>ฝึกขมิบกล้ามเนื้อหูรูดทวารหนัก<br><br>เหตุผล: คำแนะนำที่ถูกต้องสำหรับผู้ป่วยหลังผ่าตัด Hemorrhoidectomy ที่ off packing แล้ว คือ การรับประทานอาหารอ่อน ดื่มน้ำมากๆ เพื่อให้อุจจาระไม่แข็ง หลีกเลี่ยงการกลั้นอุจจาระ การเบ่งถ่ายอุจจาระ การถ่ายอุจจาระทำให้แผลผ่าตัดเปรอะเปื้อนอุจจาระ ส่วนการขมิบกล้ามเนื้อหูรูดทวารหนักในระยะนี้ไม่ถูกต้องเนื่องจากจะไปกระตุ้นทำให้เกิดเลือดอออกบริเวณแผลผ่าตัดได้ง่าย"
+            },
+            {
+                id: 37,
+                text: "ผู้ป่วยตับแข็งมีอาการสับสน ซึมลง (Hepatic encephalopathy) เกิดจากสาเหตุใด",
+                choices: [
+                    { id: 1, text: "สับสนเกิดจากการคั่งของแอมโมเนีย" },
+                    { id: 2, text: "ขาดออกซิเจนในสมอง" },
+                    { id: 3, text: "น้ำตาลในเลือดต่ำ" },
+                    { id: 4, text: "ความดันในกะโหลกศีรษะสูง" }
+                ],
+                correct: 1,
+                explanation: "<strong>ตอบ ข้อ 1</strong><br>สับสนเกิดจากการคั่งของแอมโมเนีย<br><br>เหตุผล: หน้าที่ของตับคือเปลี่ยนแอมโมเนียในกระแสเลือดให้เป็นยูเรียแล้วขับออกทางปัสสาวะ ซึ่งผู้ป่วยมีภาวะตับแข็งจะเกิดการคั่งของแอมโมเนีย เนื่องจากตับเสียหน้าที่รวมถึงการมีเลือดออกในทางเดินอาหาร แบคทีเรียจะเกิดการย่อยและดูดซึมสารแอมโมเนียเข้าสู่กระแสเลือดมากขึ้นทำให้ไปรบกวนการทำหน้าที่ของสมองของผู้ป่วยเกิดอาการสับสน สำหรับอาการเหนื่อยเกิดจากภาวะท้องมาน ดันกระบังลมทำให้การขยายตัวของปอดลดลง ตัว ตาเหลืองเกิดจากการที่ตับไม่สามารถขับบินริรูบินได้ทำให้มีการคั่งในกระแสเลือดและขับออกทางผิวหนังเพิ่มขึ้นจึงทำให้เกิดอาการเหลืองและคันSpider nevi เกิดจากการเพิ่มขึ้นของเอสโตรเจนทำให้ Vasodilation"
+            },
+            {
+                id: 38,
+                text: "ผู้ป่วยหลังผ่าตัดถุงน้ำดี สงสัยมีการอุดตันของท่อทางเดินน้ำดี พยาบาลควรเตรียมผู้ป่วยเพื่อทำหัตถการใด",
+                choices: [
+                    { id: 1, text: "สวนล้างลำไส้" },
+                    { id: 2, text: "เจาะท้องระบายน้ำ" },
+                    { id: 3, text: "ทำ MRI สมอง" },
+                    { id: 4, text: "เตรียมผู้ป่วยฉีดสารทึบรังสีเข้าทางท่อระบายน้ำดี" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>เตรียมผู้ป่วยฉีดสารทึบรังสีเข้าทางท่อระบายน้ำดี<br><br>เหตุผล: เมื่อพบท่อระบายน้ำดีอุดตันในผู้ป่วยหลังผ่าตัดถุงน้ำดี (Cholecystectomy)ต้องเตรียมผู้ป่วยเพื่อฉีดสารทึบรังสีเข้าทางท่อระบายน้ำดี เพื่อประเมินตำแหน่งการอุดตัน"
+            },
+            {
+                id: 39,
+                text: "ผู้ป่วยหลังผ่าตัดเนื้องอกสมอง ปัสสาวะออกมากผิดปกติ (Polyuria) ปัสสาวะเจือจาง ค่า Na ในเลือดสูง น่าจะเกิดภาวะใด",
+                choices: [
+                    { id: 1, text: "DM" },
+                    { id: 2, text: "SIADH" },
+                    { id: 3, text: "Renal failure" },
+                    { id: 4, text: "Diabetes insipidus" }
+                ],
+                correct: 4,
+                explanation: "<strong>ตอบ ข้อ 4</strong><br>Diabetes insipidus<br><br>เหตุผล: ผู้ป่วยเนื้องอกสมอง หลังได้รับการผ่าตัดสมอง มักพบภาวะ DIเนื่องจากมีภาวะสมองบวมทำให้กดการทำงานของ Pituitary ส่งผลให้การหลั่งฮอร์โมน ADH น้อยลง เกณฑ์การวินิจฉัย DI 1. High Urine output of dilute urine 2. Serum hypernatremia 3. Sustain urine output (มากกว่า 250 cc./%. หรือ 3 cc./Kg./hr. 4. Urine specific gravity น้อยกว่า1.005 5. อาการและอาการแสดง เช่น ซึม ชัก"
+            },
+            {
+                id: 40,
+                text: "ข้อใดเป็นการปฏิบัติที่ ไม่ถูกต้อง หรือเป็นสาเหตุทำให้เกิดภาวะวิกฤตต่อมหมวกไต (Adrenal crisis) ในผู้ที่ได้รับยา Steroid",
+                choices: [
+                    { id: 1, text: "รับประทานยาหลังอาหารทันที" },
+                    { id: 2, text: "หยุดรับประทานยา Steroid ทันทีเมื่ออาการดีขึ้น" },
+                    { id: 3, text: "หลีกเลี่ยงการไปในที่ชุมชนแออัด" },
+                    { id: 4, text: "รับประทานอาหารที่มีแคลเซียมสูง" }
+                ],
+                correct: 2,
+                explanation: "<strong>ตอบ ข้อ 2</strong><br>หยุดรับประทานยา Steroid ทันทีเมื่ออาการดีขึ้น<br><br>เหตุผล: การหยุดยา Steroid กระทันหันทำให้ขาดคอร์ติซอลเพราะต่อมหมวกไตไม่สามารถผลิตฮอร์โมนคอติดคสเตียรอยด์มาทดแทนได้ทัน เกิดอาการถอนยา ทำให้ความดันโลหิตต่ำ หมดสติและเสียชีวิตได้ นอกจากนี้ยังทำให้มีอาการอื่นๆ เช่น ไข้สูง คลื่นไส้อาเจียน ปวดศีรษะ เวียนศีรษะ ซึม เยื่อจมูกอักเสบ ความดันในสมองสูงแบบไม่รุนแรง จิตใจเปลี่ยนแปลง อารมณ์เปลี่ยนแปลง เยื่อบุตาขาวอักเสบ จอประสาทตาบวม ปวดข้อ ปวดกล้ามเนื้อ อ่อนแรง น้ำหนักตัวลดลง จึงต้องค่อยๆ ปรับลดขนาดยาลงทีละน้อย เพื่อให้ต่อมหมาวกไตค่อยๆ ฟื้นตัวขึ้น ผู้ป่วยห้ามหยุดยาทันทีเป็นอันขาด"
+            }
+        ];
+
+        let currentIndex = 0;
+        let answeredState = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let totalSeconds = 0;
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            
+            totalSeconds = 0;
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                totalSeconds++;
+                updateTimerDisplay();
+            }, 1000);
+            
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const sec = (totalSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `${min}:${sec}`;
+        }
+
+        function renderQuestion(index) {
+            const q = questions[index];
+            const userAns = answeredState[index];
+            
+            document.getElementById('current-q').innerText = index + 1;
+            document.getElementById('total-q').innerText = questions.length;
+            document.getElementById('progress-bar').style.width = ((index + 1) / questions.length * 100) + '%';
+            document.getElementById('question-text').innerText = q.text;
+            
+            const container = document.getElementById('choices-container');
+            container.innerHTML = '';
+            
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
+
+            q.choices.forEach(c => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn w-full bg-white border border-slate-200 rounded-lg p-4 text-left group relative shadow-sm hover:border-orange-400';
+                
+                const isCorrect = (q.correct === c.id);
+                if (userAns !== null) {
+                    if (isCorrect) btn.classList.add('correct');
+                    else if (c.id === userAns) btn.classList.add('wrong');
+                    else btn.classList.add('opacity-60');
+                    btn.disabled = true;
+                } else {
+                    btn.onclick = () => { answeredState[index] = c.id; renderQuestion(index); };
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-7 h-7 rounded-full border border-slate-300 flex items-center justify-center text-sm font-bold text-slate-400 ${userAns !== null && isCorrect ? 'correct-mark' : (userAns === c.id && !isCorrect ? 'wrong-mark' : '')}">${c.id}</div>
+                        <span class="text-slate-700 text-sm mt-0.5">${c.text}</span>
+                    </div>
+                `;
+                container.appendChild(btn);
+            });
+
+            if (userAns !== null && q.explanation) {
+                expBox.classList.remove('hidden');
+                document.getElementById('explanation-content').innerHTML = q.explanation;
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            const nextText = document.getElementById('next-text');
+            const nextIcon = document.getElementById('next-icon');
+            if (index === questions.length - 1) {
+                nextText.innerText = "ส่งข้อสอบ";
+                nextIcon.style.display = 'none';
+                nextBtn.onclick = finishQuiz;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-orange-500 text-white font-bold hover:bg-orange-600 transition-all flex items-center justify-center gap-2 shadow-md";
+            } else {
+                nextText.innerText = "ถัดไป";
+                nextIcon.style.display = 'block';
+                nextBtn.onclick = nextQuestion;
+                nextBtn.className = "px-4 py-3 rounded-lg bg-orange-600 text-white font-bold hover:bg-orange-700 transition-all flex items-center justify-center gap-2 shadow-md shadow-orange-200 font-bold";
+            }
+
+            document.getElementById('jump-select').value = index;
+            document.getElementById('content-area').scrollTop = 0;
+        }
+
+        function nextQuestion() { if (currentIndex < questions.length - 1) { currentIndex++; renderQuestion(currentIndex); } }
+        function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuestion(currentIndex); } }
+        function jumpToQuestion(val) { if(val!=="") { currentIndex = parseInt(val); renderQuestion(currentIndex); } }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('question-view').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            
+            let score = 0;
+            answeredState.forEach((ans, idx) => { if(ans === questions[idx].correct) score++; });
+            
+            document.getElementById('result-score').innerText = `${score} / ${questions.length}`;
+            document.getElementById('result-time').innerText = document.getElementById('timer-display').innerText;
+            document.getElementById('result-percent').innerText = `${Math.round((score/questions.length)*100)}%`;
+        }
+
+        function viewReview() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.remove('hidden');
+            document.getElementById('question-view').classList.remove('hidden');
+            currentIndex = 0;
+            renderQuestion(0);
+        }
+
+        function resetQuiz() {
+            answeredState = new Array(questions.length).fill(null);
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+
+        // Initialize jump menu
+        const select = document.getElementById('jump-select');
+        questions.forEach((q, i) => {
+            const opt = document.createElement('option');
+            opt.value = i;
+            opt.innerText = `ข้อ ${q.id}: ${q.text.substring(0, 30)}...`;
+            select.appendChild(opt);
+        });
+
+    </script>
+</body>
+</html>
